@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lost & Found Circular</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body class="bg-gray-100 p-4">
+
+  <!-- Form -->
+  <div class="max-w-xl mx-auto bg-white p-6 rounded-xl shadow-md mb-8">
+    <h2 class="text-2xl font-bold mb-4 text-center">Lost and Found Report Form</h2>
+    <form id="lostForm" class="space-y-4">
+      <input type="text" id="name" placeholder="Name" class="w-full p-2 border rounded" required />
+      <input type="text" id="roll" placeholder="Registration Number" class="w-full p-2 border rounded" required />
+      <input type="text" id="dept" placeholder="Department" class="w-full p-2 border rounded" required />
+      <input type="text" id="item" placeholder="Item Lost" class="w-full p-2 border rounded" required />
+      <label for="date" class="block text-gray-700">Date Item Was Lost</label>
+      <input type="date" id="date" class="w-full p-2 border rounded" required placeholder="Select date" title="Select the date the item was lost" />
+      <input type="text" id="location" placeholder="Location" class="w-full p-2 border rounded" required />
+      <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 w-full">
+        Generate Circular PDF
+      </button>
+    </form>
+  </div>
+
+  <!-- Circular -->
+  <div id="circular" class="hidden max-w-2xl mx-auto bg-white p-10 border border-gray-400 shadow-md text-base leading-relaxed" style="height: 1122px; width: 794px;">
+    <!-- Force A4: 794 x 1122px at 96 DPI -->
+    <div class="flex flex-col h-full justify-between">
+
+      <!-- Header -->
+      <div>
+        <div class="text-center mb-4">
+          <img src="https://upload.wikimedia.org/wikipedia/en/e/ea/GVPCEW_logo.png" alt="College Logo" class="h-20 mx-auto mb-2" />
+          <h1 class="text-xl font-bold uppercase">Gayatri Vidya Parishad College of Engineering for Women</h1>
+          <hr class="my-2 border-gray-400" />
+        </div>
+
+        <p class="mt-6 indent-6">
+          This is to notify that <strong id="c_name"></strong> (<strong id="c_roll"></strong>), a student of the
+          <strong id="c_dept"></strong> Department, has reported a lost item:
+          <strong id="c_item"></strong>. The item was last seen on <strong id="c_date"></strong> at
+          <strong id="c_location"></strong>.
+           All faculty members, staff, and students are requested to assist in locating the item. If found, it should be handed over to the concerned department or the Head of the Department immediately.
+The institution appreciates your kind cooperation and integrity in this matter.
+        </p>
+
+      <p class="mt-6 text-justify">
+  This notice has been issued in good faith and with the intent of ensuring a supportive and secure environment for all members of the college community. Students, faculty, and staff are encouraged to remain vigilant and report any information that may aid in the recovery of the reported item. 
+</p>
+
+<p class="mt-4 text-justify">
+  The college administration believes in promoting responsibility, honesty, and collaboration among its members. Every effort to assist in locating lost belongings strengthens our shared values and contributes to a more connected and accountable campus culture.
+</p>
+
+<p class="mt-4 text-justify">
+  Anyone who may have found or come across any item matching the above description is requested to report it to the respective department office or contact the Head of the Department directly. All recovered items will be handled with care and returned responsibly to their rightful owners.
+</p>
+
+<p class="mt-4">
+  For further assistance, kindly reach out to: <br>
+  <strong>Office of the Head of the Department</strong><br>
+
+</p>
+      </div>
+
+      <!-- Footer -->
+      <div class="mt-8">
+        <p><strong>Date:</strong> <span id="today"></span></p>
+        <div class="text-right mt-16">
+          <p><strong>Signature:</strong> _______________________</p>
+          <p>HOD, CSE Department</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    document.getElementById("lostForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      // Fill the circular fields
+      document.getElementById("c_name").textContent = document.getElementById("name").value;
+      document.getElementById("c_roll").textContent = document.getElementById("roll").value;
+      document.getElementById("c_dept").textContent = document.getElementById("dept").value;
+      document.getElementById("c_item").textContent = document.getElementById("item").value;
+      document.getElementById("c_date").textContent = document.getElementById("date").value;
+      document.getElementById("c_location").textContent = document.getElementById("location").value;
+      document.getElementById("today").textContent = new Date().toLocaleDateString();
+
+      // Show the circular temporarily
+      const circular = document.getElementById("circular");
+      circular.classList.remove("hidden");
+
+      // Delay to ensure DOM paints before converting
+      setTimeout(() => {
+        html2pdf().set({
+          margin: 0,
+          filename: "Lost_Item_Circular.pdf",
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: { scale: 2 },
+          jsPDF: { unit: "px", format: [794, 1122], orientation: "portrait" } // exact A4 in px at 96 DPI
+        }).from(circular).save().then(() => {
+          circular.classList.add("hidden");
+        });
+      }, 300);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!-- lost.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lost & Found | Report Lost Item</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+<?php
+session_start();
+if (!isset($_SESSION['user_id'])) {
+    exit("Unauthorized access.");
+}
+?>
+
+<main class="max-w-3xl mx-auto p-6 bg-white shadow-md rounded-lg mt-10">
+  <h1 class="text-2xl font-bold mb-6 text-center text-blue-700">Report a Lost Item</h1>
+
+  <form id="lostForm" action="lost_submit.php" method="POST" enctype="multipart/form-data" class="space-y-4">
+    <div>
+      <label for="roleSelect" class="block font-semibold">Select your role: <span class="text-red-500">*</span></label>
+      <select id="roleSelect" name="role" required class="w-full p-2 border rounded">
+        <option value="">-- Select --</option>
+        <option value="Student">Student</option>
+        <option value="Teacher">Teacher</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="personName" class="block font-semibold">Name <span class="text-red-500">*</span></label>
+      <input type="text" id="personName" name="personName" required class="w-full p-2 border rounded" />
+    </div>
+
+    <div>
+      <label for="regNo" class="block font-semibold">Reg No <span class="text-red-500">*</span></label>
+      <input type="text" id="regNo" name="regNo" required class="w-full p-2 border rounded" placeholder="Registration Number" />
+    </div>
+
+    <div>
+      <label for="itemName" class="block font-semibold">Item Name <span class="text-red-500">*</span></label>
+      <input type="text" id="itemName" name="itemName" required class="w-full p-2 border rounded" />
+    </div>
+
+    <div>
+      <label for="category" class="block font-semibold">Category</label>
+      <select id="category" name="category" class="w-full p-2 border rounded">
+        <option value="Electronics">Electronics</option>
+        <option value="Books">Books</option>
+        <option value="Clothing">Clothing</option>
+        <option value="Accessories">Accessories</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="location" class="block font-semibold">Last Seen Location <span class="text-red-500">*</span></label>
+      <input type="text" id="location" name="location" required class="w-full p-2 border rounded" />
+    </div>
+
+    <div>
+      <label for="dateLost" class="block font-semibold">Date Lost <span class="text-red-500">*</span></label>
+      <input type="date" id="dateLost" name="dateLost" required class="w-full p-2 border rounded" />
+    </div>
+
+    <div>
+      <label for="description" class="block font-semibold">Description <span class="text-red-500">*</span></label>
+      <textarea id="description" name="description" rows="4" required class="w-full p-2 border rounded"></textarea>
+    </div>
+
+    <div>
+      <label for="itemImage" class="block font-semibold">Upload Image</label>
+      <input type="file" id="itemImage" name="itemImage" accept="image/*" class="w-full" />
+    </div>
+
+    <div>
+      <label for="contactInfo" class="block font-semibold">Contact Info (Email) <span class="text-red-500">*</span></label>
+      <input type="email" id="contactInfo" name="contactInfo" required class="w-full p-2 border rounded" />
+    </div>
+
+    <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition">
+      Submit Report
+    </button>
+  </form>
+</main>
+</body>
+</html>

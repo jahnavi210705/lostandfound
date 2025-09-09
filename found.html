@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Found Item</title>
+  <link rel="stylesheet" href="found.css" />
+</head>
+<body>
+  <h2>📦 Found Item Submission Form</h2>
+
+  <form action="found_submit.php" method="POST" enctype="multipart/form-data">
+    <label for="role">Role:<span>*</span></label>
+    <select name="role" id="role" required>
+      <option value="">Select Role</option>
+      <option value="Student">Student</option>
+      <option value="Faculty">Faculty</option>
+    </select>
+
+    <label for="name">Your Name:<span>*</span></label>
+    <input type="text" name="name" id="name" required>
+
+    <label for="reg_no">Registration Number:<span>*</span></label>
+    <input type="text" name="reg_no" id="reg_no" required>
+
+    <label for="item_name">Item Name:<span>*</span></label>
+    <input type="text" name="item_name" id="item_name" required>
+
+    
+
+    <label for="location">Found Location:<span>*</span></label>
+    <input type="text" name="location" id="location" required>
+
+    <label for="date_found">Date Found:<span>*</span></label>
+    <input type="date" name="date_found" id="date_found" required>
+
+    <label for="description">Item Description:<span>*</span></label>
+    <textarea name="description" id="description" rows="4" required></textarea>
+
+    <label for="email">Your Email:<span>*</span></label>
+    <input type="email" name="email" id="email" required>
+
+    <label for="phone">Your Phone:<span>*</span></label>
+    <input type="tel" name="phone" id="phone" required>
+
+    <label for="image">Upload Item Image (optional):</label>
+    <input type="file" name="image" id="image" accept="image/*">
+
+    <br><br>
+    <button type="submit">Submit Found Item</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lost & Found</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+<?php
+session_start();
+if (!isset($_SESSION['user_id'])) {
+    header("Location: auth.html");
+    exit();
+}
+?>
+
+  <!-- Sidebar Toggle Checkbox -->
+  <input type="checkbox" id="sidebar-toggle" hidden>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>Menu</h2>
+    <a href="index.html" title="Home">🏡Home</a>
+   
+   
+    <a href="circular.html" title="circular">📄 Circular Download</a>
+    <a href="view_lost.php" title="view_lost" >🔍View Lost Items</a>
+      <a href="view_found.php" title="view_found" >🔍View Found Items</a>
+      <a href="admin_login.php" >🤵Admin Login</a>
+
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content" action="auth.php" Method="POST">
+    <header class="header">
+      <label for="sidebar-toggle" class="hamburger"><i class='bx bx-menu'></i></label>
+      <h2 class="logo">Lost & Found</h2>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1> Lost & Found Web Portal</h1>
+      <p>Helping students reunite with their belongings</p>
+      <p>"Lost Something? Or Found Something?"</p>
+   
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" >
+      <div class="card">
+        <i class='bx bx-search-alt-2'></i>
+        <h3>Search Items</h3>
+       
+       <a href="view_lost.php" class="btn">  <p>Find lost items reported by other students.</p></a>
+     
+      </div>
+      <div class="card">
+        <i class='bx bx-upload'></i>
+       <a href="lost.html" class="btn"> <h3>Report Lost Item</h3></a>
+       
+     
+      </div>
+      <div class="card">
+        <i class='bx bx-package'></i>
+           <a href="found.html" class="btn"> <h3>Report Found Item</h3></a>
+        
+      </div>
+    </section>
+   
+
+<div id="authModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+  <div id="authContent" class="bg-white rounded-lg shadow-lg p-6 w-[400px] max-w-full">
+    <!-- auth.html content will be dynamically inserted -->
+  </div>
+</div>
+
+
+    <!-- Footer -->
+     <!-- In index.html or footer -->
+
+
+    <footer class="footer">
+      <p>&copy; 2025 College Lost & Found Portal. Built by Students.</p>
+    </footer>
+  </div>
+<script src="index.js"></script>
+
+</body>
+</html>
